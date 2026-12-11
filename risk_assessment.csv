@@ -1,0 +1,9 @@
+id,threat,likelihood,impact,mitigation_control
+1,Phishing email with malicious attachment,High,High,"Mail gateway (SPF/DKIM/DMARC, AV, URL rewriting) + sandbox detonation + EDR"
+2,Zero-day exploit against public web application,Medium,High,"WAF (DMZ and cloud) + inline IPS virtual patching + HIDS on servers"
+3,Lateral movement from a compromised workstation,Medium,High,"FW2 segmentation (users cannot reach DB) + east-west NIDS + EDR isolation"
+4,Misconfigured cloud security group or storage exposing data,Medium,High,"Default-deny cloud rules + security-group source references + config audit alerts to SIEM"
+5,Credential theft and abuse of VPN or admin access,Medium,High,"MFA + jump host with session logging + IPsec VPN with restricted rules"
+6,Ransomware encrypting servers,Medium,High,"EDR behavior blocking + application allowlisting + segmentation + immutable offline backups"
+7,Data exfiltration over outbound HTTPS or DNS,Low,High,"Egress FQDN allowlist + proxy URL filtering + NIDS anomaly detection"
+8,DDoS against public services,Medium,Medium,"Cloud DDoS protection + rate limiting at WAF/ALB"

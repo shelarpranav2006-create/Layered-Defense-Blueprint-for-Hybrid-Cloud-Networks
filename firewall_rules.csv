@@ -1,0 +1,21 @@
+id,boundary,source,destination,service,action,inspection
+1,FW1 Internet-DMZ,Internet,DMZ reverse proxy,TCP 443,Allow,Stateful + TLS inspection + WAF (HTTP layer)
+2,FW1 Internet-DMZ,Internet,DMZ mail gateway,TCP 25,Allow,Stateful + SMTP protocol filter + AV
+3,FW1 DMZ-Internal,DMZ reverse proxy,App servers 10.0.30.0/24,TCP 8443,Allow,Stateful + application-ID (HTTPS API only)
+4,FW1 DMZ-Internal,DMZ (any),Internal (any other),Any,Deny,Log + alert
+5,FW1 Internal-Internet,User LAN 10.0.20.0/24,Internet,TCP 80/443,Allow,Stateful + URL filtering + application-ID + IPS
+6,FW1 DMZ-Internet,DMZ,Update servers (FQDN allowlist),TCP 443,Allow,Stateful + FQDN allowlist
+7,FW1 Internet-Internal,Internet,Internal (any),Any,Deny,Log
+8,FW2 Users-Servers,User LAN,App servers,TCP 443,Allow,Stateful + application-ID
+9,FW2 Users-Servers,User LAN,Database 10.0.40.0/24,Any,Deny,Log
+10,FW2 App-DB,App servers,Database,TCP 5432,Allow,Stateful + DB protocol check
+11,FW2 Mgmt,Jump host (SOC 10.0.99.0/24),All servers,TCP 22/3389,Allow,Stateful + MFA at jump host + session logging
+12,FW2 Logging,All hosts,SIEM,TCP 6514 (TLS syslog),Allow,Stateful
+13,VPN On-prem-Cloud,App servers 10.0.30.0/24,Cloud app subnet 10.1.1.0/24,TCP 8443,Allow,Stateful over IPsec + IPS
+14,VPN Cloud-On-prem,Cloud data subnet 10.1.2.0/24,Database 10.0.40.0/24,TCP 5432,Allow,Stateful (replication only)
+15,VPN Cloud-On-prem,Cloud (any other),On-prem (any other),Any,Deny,Log
+16,Cloud Internet-ALB,Internet,ALB 10.1.0.0/24,TCP 443,Allow,Security group + cloud WAF managed rules
+17,Cloud SG ALB-App,ALB,Cloud app subnet,TCP 8443,Allow,Security group (source = ALB group)
+18,Cloud SG App-Data,Cloud app subnet,Cloud data subnet,TCP 5432,Allow,Security group (source = app group)
+19,Cloud Egress,Cloud app subnet,Internet via NAT,TCP 443,Allow,FQDN allowlist
+20,All boundaries,Any,Any,Any,Deny,Default deny + log to SIEM
